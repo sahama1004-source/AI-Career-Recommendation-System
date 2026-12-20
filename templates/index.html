@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Career Recommendation System</h1>
+
+    <p>Discover career paths suited to your skills, education, and interests.</p>
+
+    <form method="POST">
+
+        <label>Age</label>
+        <input type="number" name="age" required>
+
+        <label>Highest Qualification</label>
+        <input type="text" name="qualification" placeholder="e.g. B.Tech" required>
+
+        <label>Stream</label>
+        <input type="text" name="stream" placeholder="e.g. Computer Science" required>
+
+        <label>Current Academic Level</label>
+        <input type="text" name="academic_level" placeholder="e.g. Undergraduate" required>
+
+        <label>Grade / CGPA / Percentage</label>
+        <input type="number" name="grade" step="0.01" required>
+
+        <label>Technical Skills</label>
+        <input type="text" name="skills" placeholder="e.g. Python, Java, SQL" required>
+
+        <label>Fields of Interest</label>
+        <input type="text" name="interests" placeholder="e.g. AI, Software Development" required>
+
+        <button type="submit">Recommend My Career</button>
+
+    </form>
+
+    {% if recommendations %}
+
+    <div class="result">
+
+        <h2>Top 3 Career Recommendations</h2>
+
+        {% for item in recommendations %}
+
+        <div class="career">
+
+            <h3>{{ loop.index }}. {{ item.career }}</h3>
+
+            <p>Probability Score: {{ item.probability }}%</p>
+
+            <div class="progress-container">
+                <div class="progress-bar"
+                     style="width: {{ item.probability }}%;">
+                </div>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        <p class="note">
+            Prediction probabilities are not guarantees of career success.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+    <!-- MODEL PERFORMANCE DASHBOARD -->
+
+    <div class="dashboard">
+
+        <h2>Machine Learning Model Performance</h2>
+
+        <p class="dashboard-description">
+            Comparison of the two classification algorithms evaluated
+            for this career recommendation system.
+        </p>
+
+        <div class="model-cards">
+
+            <div class="model-card">
+                <h3>Logistic Regression</h3>
+                <div class="accuracy">63.19%</div>
+                <p>Accuracy</p>
+                <span class="best-model">Higher accuracy in evaluation</span>
+            </div>
+
+            <div class="model-card">
+                <h3>Random Forest</h3>
+                <div class="accuracy">61.83%</div>
+                <p>Accuracy</p>
+            </div>
+
+        </div>
+
+        <h3 class="chart-title">Accuracy Comparison</h3>
+
+        <div class="chart-row">
+            <span>Logistic Regression</span>
+            <div class="chart-track">
+                <div class="chart-bar lr-bar">63.19%</div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <span>Random Forest</span>
+            <div class="chart-track">
+                <div class="chart-bar rf-bar">61.83%</div>
+            </div>
+        </div>
+
+        <h3 class="chart-title">F1-Score Comparison</h3>
+
+        <div class="chart-row">
+            <span>LR Macro F1</span>
+            <div class="chart-track">
+                <div class="chart-bar macro-lr">61%</div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <span>RF Macro F1</span>
+            <div class="chart-track">
+                <div class="chart-bar macro-rf">60%</div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <span>LR Weighted F1</span>
+            <div class="chart-track">
+                <div class="chart-bar weighted-lr">63%</div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <span>RF Weighted F1</span>
+            <div class="chart-track">
+                <div class="chart-bar weighted-rf">62%</div>
+            </div>
+        </div>
+
+        <div class="model-note">
+            Logistic Regression achieved the higher accuracy and F1-scores
+            in the recorded evaluation. Both models were evaluated on the
+            same test dataset.
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
